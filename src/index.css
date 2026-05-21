@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Palanquin:wght@100..700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900 overflow-x-hidden;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* =========================
+   CUSTOM SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-coral-red rounded-full;
+}
+
+/* =========================
+   TEXT SELECTION
+========================= */
+
+::selection {
+  @apply bg-coral-red text-white;
+}
+
+/* =========================
+   COMPONENTS
+========================= */
+
+@layer components {
+
+  /* MAIN CONTAINER */
+  .max-container {
+    @apply max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16;
+  }
+
+  /* SECTION SPACING */
+  .section-padding {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  /* INPUT */
+  .input {
+    @apply w-full h-[64px] rounded-full border border-slate-200 bg-white/80 px-6 text-base text-slate-700 outline-none backdrop-blur-md transition-all duration-300 placeholder:text-slate-400 focus:border-coral-red focus:ring-4 focus:ring-coral-red/10;
+  }
+
+  /* PRIMARY BUTTON */
+  .coral-btn {
+    @apply inline-flex items-center justify-center gap-3 rounded-full bg-coral-red px-8 py-4 font-montserrat text-base font-semibold text-white shadow-lg shadow-coral-red/20 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-slate-900;
+  }
+
+  /* SECONDARY BUTTON */
+  .secondary-btn {
+    @apply inline-flex items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-8 py-4 font-montserrat text-base font-semibold text-slate-800 transition-all duration-300 hover:border-slate-900 hover:bg-slate-900 hover:text-white;
+  }
+
+  /* GLASS CARD */
+  .glass-card {
+    @apply rounded-[32px] border border-white/20 bg-white/60 shadow-xl backdrop-blur-xl;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    @apply font-palanquin text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-6xl;
+  }
+
+  /* SUBTITLE */
+  .section-subtitle {
+    @apply mb-4 inline-flex items-center rounded-full bg-coral-red/10 px-5 py-2 font-montserrat text-sm font-semibold uppercase tracking-[2px] text-coral-red;
+  }
+
+  /* INFO TEXT */
+  .info-text {
+    @apply font-montserrat text-lg leading-8 text-slate-gray;
+  }
+
+  /* CARD HOVER */
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl;
+  }
+
+  /* NAV MENU */
+  .menu-dropdown {
+    @apply absolute right-0 top-16 flex min-w-[220px] flex-col gap-3 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-2xl backdrop-blur-xl;
+  }
+
+  .menu-items {
+    @apply rounded-xl px-4 py-3 font-montserrat text-base font-medium text-slate-700 transition-all duration-300 hover:bg-coral-red hover:text-white hover:translate-x-1;
+  }
+}
+
+/* =========================
+   UTILITIES
+========================= */
+
+@layer utilities {
+
+  .padding {
+    @apply px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-28;
+  }
+
+  .padding-x {
+    @apply px-6 sm:px-10 lg:px-16;
+  }
+
+  .padding-y {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .padding-t {
+    @apply pt-16 sm:pt-20 lg:pt-28;
+  }
+
+  .padding-b {
+    @apply pb-16 sm:pb-20 lg:pb-28;
+  }
+
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-coral-red to-orange-500 bg-clip-text text-transparent;
+  }
+
+  .bg-primary-gradient {
+    @apply bg-gradient-to-br from-coral-red via-orange-500 to-red-500;
+  }
+
+  .hero-grid {
+    @apply grid items-center gap-16 lg:grid-cols-2;
+  }
+
+  .card-grid {
+    @apply grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* =========================
+   RESPONSIVE FIXES
+========================= */
+
+@media (max-width: 640px) {
+
+  .section-title {
+    @apply text-4xl leading-tight;
+  }
+
+  .info-text {
+    @apply text-base leading-7;
+  }
+
+  .coral-btn,
+  .secondary-btn {
+    @apply w-full justify-center;
+  }
+}
