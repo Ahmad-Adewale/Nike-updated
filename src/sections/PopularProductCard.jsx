@@ -1,89 +1,499 @@
-import React from "react";
-import { star } from "../assets/icons";
+import PopularProductCard from "../components/PopularProductCard";
+import { products } from "../constants";
+
 import { motion } from "framer-motion";
-import { ShoppingBag, Heart } from "lucide-react";
 
-const PopularProductCard = ({ imgURL, name, price }) => {
+/* =========================
+   ANIMATIONS
+========================= */
+
+export const slideUp = (delay = 0) => ({
+  hidden: {
+    opacity: 0,
+    y: 80,
+  },
+
+  show: {
+    opacity: 1,
+    y: 0,
+
+    transition: {
+      duration: 0.7,
+      delay,
+      ease: "easeOut",
+    },
+  },
+});
+
+export const slideLeft = (delay = 0) => ({
+  hidden: {
+    opacity: 0,
+    x: 80,
+  },
+
+  show: {
+    opacity: 1,
+    x: 0,
+
+    transition: {
+      duration: 0.7,
+      delay,
+      ease: "easeOut",
+    },
+  },
+});
+
+const PopularProduct = () => {
   return (
-    <motion.div
-      whileHover={{ y: -12 }}
-      transition={{ duration: 0.35 }}
-      className="group relative flex flex-col overflow-hidden rounded-[32px] border border-slate-200/60 bg-white p-5 shadow-sm transition-all duration-500 hover:border-coral-red/30 hover:shadow-2xl"
+    <section
+      id="products"
+      className="
+        relative overflow-hidden
+        bg-[#050505]
+        py-28
+        text-white
+      "
     >
-      {/* TOP ACTIONS */}
-      <div className="absolute right-5 top-5 z-20 flex flex-col gap-3 opacity-0 transition-all duration-300 group-hover:opacity-100">
-        <button className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-lg transition hover:bg-coral-red hover:text-white">
-          <Heart size={18} />
-        </button>
+      {/* ================= BACKGROUND EFFECTS ================= */}
 
-        <button className="flex h-11 w-11 items-center justify-center rounded-full bg-coral-red text-white shadow-lg transition hover:scale-110">
-          <ShoppingBag size={18} />
-        </button>
-      </div>
+      {/* RED GLOW */}
+      <div
+        className="
+          absolute top-[-250px] left-1/2 -translate-x-1/2
+          w-[850px] h-[850px]
+          rounded-full
+          bg-coral-red/10
+          blur-[180px]
+          pointer-events-none
+        "
+      />
 
-      {/* IMAGE */}
-      <div className="relative flex h-[320px] items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-b from-slate-100 to-slate-50">
-        {/* BACKGROUND GLOW */}
-        <div className="absolute h-[220px] w-[220px] rounded-full bg-coral-red/10 blur-3xl transition-all duration-500 group-hover:scale-125"></div>
+      {/* GRID */}
+      <div
+        className="
+          absolute inset-0
+          opacity-[0.04]
+          [background-image:linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)]
+          [background-size:60px_60px]
+        "
+      />
 
-        <img
-          src={imgURL}
-          alt={name}
-          className="relative z-10 h-[250px] w-auto object-contain transition-all duration-500 group-hover:-translate-y-3 group-hover:scale-110"
-        />
-      </div>
+      <div className="max-container padding-x relative z-10">
+        {/* ================= HEADER ================= */}
 
-      {/* CONTENT */}
-      <div className="mt-6 flex flex-1 flex-col">
-        {/* RATING */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full bg-yellow-50 px-3 py-1">
-            <img
-              src={star}
-              alt="rating icon"
-              width={18}
-              height={18}
-            />
+        <motion.div
+          variants={slideUp(0.1)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="
+            flex flex-col
+            items-center
+            text-center
+            max-w-3xl
+            mx-auto
+          "
+        >
+          {/* SUBTITLE */}
+          <div
+            className="
+              inline-flex items-center gap-3
+              px-5 py-2
+              rounded-full
 
-            <span className="font-montserrat text-sm font-semibold text-slate-700">
-              4.8
+              border border-coral-red/30
+              bg-coral-red/10
+              backdrop-blur-lg
+            "
+          >
+            <span className="w-2 h-2 rounded-full bg-coral-red" />
+
+            <p
+              className="
+                text-coral-red
+                font-montserrat
+                text-sm sm:text-base
+                tracking-wide
+              "
+            >
+              Trending Collection
+            </p>
+          </div>
+
+          {/* TITLE */}
+          <h2
+            className="
+              mt-8
+              text-4xl
+              sm:text-5xl
+              lg:text-7xl
+
+              font-palanquin
+              font-bold
+              leading-tight
+            "
+          >
+            Popular{" "}
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-coral-red
+                to-orange-400
+                bg-clip-text
+                text-transparent
+              "
+            >
+              Products
             </span>
-          </div>
+          </h2>
 
-          <span className="font-montserrat text-sm text-slate-400">
-            (120 Reviews)
-          </span>
+          {/* DESCRIPTION */}
+          <p
+            className="
+              mt-6
+              max-w-2xl
+
+              text-slate-gray
+              font-montserrat
+              text-lg
+              leading-8
+            "
+          >
+            Discover our premium sneaker collection crafted
+            with cutting-edge comfort, modern aesthetics,
+            and everyday streetwear energy.
+          </p>
+        </motion.div>
+
+        {/* ================= PRODUCT GRID ================= */}
+
+        <div
+          className="
+            mt-24
+
+            grid
+            grid-cols-1
+            sm:grid-cols-2
+            xl:grid-cols-4
+
+            gap-10
+          "
+        >
+          {products &&
+            products.map((product, index) => (
+              <motion.div
+                key={product.name}
+                variants={slideLeft(index * 0.1)}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                className="group"
+              >
+                {/* CARD SHELL */}
+                <div
+                  className="
+                    relative
+                    overflow-hidden
+
+                    rounded-[36px]
+
+                    bg-gradient-to-b
+                    from-[#171717]
+                    to-[#0d0d0d]
+
+                    border border-white/10
+
+                    p-[14px]
+
+                    transition-all duration-500
+
+                    hover:-translate-y-4
+                    hover:border-coral-red/40
+                    hover:shadow-[0_35px_90px_rgba(255,100,80,0.22)]
+                  "
+                >
+                  {/* HOVER GLOW */}
+                  <div
+                    className="
+                      absolute inset-0
+                      opacity-0
+
+                      transition-opacity duration-500
+                      group-hover:opacity-100
+
+                      bg-[radial-gradient(circle_at_top,rgba(255,100,80,0.18),transparent_60%)]
+                    "
+                  />
+
+                  {/* INNER CARD */}
+                  <div
+                    className="
+                      relative z-10
+                      overflow-hidden
+
+                      rounded-[28px]
+                      bg-white
+                    "
+                  >
+                    {/* ================= IMAGE SECTION ================= */}
+
+                    <div
+                      className="
+                        relative
+
+                        h-[320px]
+
+                        flex items-center justify-center
+
+                        overflow-hidden
+
+                        bg-gradient-to-br
+                        from-[#d7d8e8]
+                        via-[#d0d2e3]
+                        to-[#c7c9da]
+                      "
+                    >
+                      {/* DECORATIVE CIRCLES */}
+                      <div
+                        className="
+                          absolute top-[-40px] right-[-40px]
+                          w-[220px] h-[220px]
+
+                          rounded-full
+                          border-[5px]
+                          border-white/70
+                        "
+                      />
+
+                      <div
+                        className="
+                          absolute top-[20px] right-[-70px]
+                          w-[260px] h-[260px]
+
+                          rounded-full
+                          border-[5px]
+                          border-white/40
+                        "
+                      />
+
+                      {/* BADGE */}
+                      <div
+                        className="
+                          absolute top-5 left-5
+
+                          px-5 py-2
+                          rounded-full
+
+                          bg-coral-red
+
+                          text-white
+                          text-sm
+                          font-semibold
+
+                          shadow-lg
+                        "
+                      >
+                        New
+                      </div>
+
+                      {/* SHOE IMAGE */}
+                      <img
+                        src={product.imgURL}
+                        alt={product.name}
+                        className="
+                          relative z-10
+
+                          w-[92%]
+                          object-contain
+
+                          transition-all duration-500
+
+                          group-hover:scale-110
+                          group-hover:rotate-[-4deg]
+
+                          drop-shadow-[0_28px_28px_rgba(0,0,0,0.28)]
+                        "
+                      />
+                    </div>
+
+                    {/* ================= CONTENT ================= */}
+
+                    <div className="p-7">
+                      {/* RATING */}
+                      <div className="flex items-center gap-2">
+                        <img
+                          src="/star.svg"
+                          alt="rating"
+                          className="w-5 h-5"
+                        />
+
+                        <span
+                          className="
+                            text-slate-gray
+                            text-lg
+                            font-montserrat
+                          "
+                        >
+                          ({product.rating})
+                        </span>
+                      </div>
+
+                      {/* PRODUCT NAME */}
+                      <h3
+                        className="
+                          mt-4
+
+                          text-3xl
+                          font-palanquin
+                          font-bold
+
+                          leading-tight
+                          text-slate-900
+                        "
+                      >
+                        {product.name}
+                      </h3>
+
+                      {/* DESCRIPTION */}
+                      <p
+                        className="
+                          mt-3
+
+                          text-slate-gray
+                          font-montserrat
+                          leading-7
+                        "
+                      >
+                        Premium comfort sneakers designed for
+                        daily movement and iconic street style.
+                      </p>
+
+                      {/* PRICE + BUTTON */}
+                      <div
+                        className="
+                          mt-8
+
+                          flex items-center justify-between
+                          gap-4
+                        "
+                      >
+                        {/* PRICE */}
+                        <div>
+                          <p
+                            className="
+                              text-[2rem]
+                              font-bold
+                              font-palanquin
+
+                              text-coral-red
+                            "
+                          >
+                            {product.price}
+                          </p>
+
+                          <span
+                            className="
+                              text-sm
+                              text-slate-gray
+                            "
+                          >
+                            Free Shipping
+                          </span>
+                        </div>
+
+                        {/* BUTTON */}
+                        <button
+                          className="
+                            px-7 py-3
+
+                            rounded-full
+
+                            bg-slate-900
+                            text-white
+
+                            font-semibold
+                            text-lg
+
+                            transition-all duration-300
+
+                            hover:bg-coral-red
+                            hover:scale-105
+                            hover:shadow-[0_15px_35px_rgba(255,100,80,0.3)]
+                          "
+                        >
+                          View
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
         </div>
 
-        {/* PRODUCT NAME */}
-        <h3 className="mt-4 font-palanquin text-2xl font-bold leading-tight text-slate-900 transition duration-300 group-hover:text-coral-red">
-          {name}
-        </h3>
+        {/* ================= CTA ================= */}
 
-        {/* DESCRIPTION */}
-        <p className="mt-2 font-montserrat text-[15px] leading-7 text-slate-gray">
-          Premium comfort sneakers built for performance and everyday lifestyle.
-        </p>
+        <motion.div
+          variants={slideUp(0.3)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="
+            mt-24
+            flex justify-center
+          "
+        >
+          <button
+            className="
+              group
 
-        {/* FOOTER */}
-        <div className="mt-6 flex items-center justify-between">
-          <div>
-            <p className="font-montserrat text-sm text-slate-400 line-through">
-              $320.00
-            </p>
+              relative overflow-hidden
 
-            <p className="font-montserrat text-3xl font-bold text-coral-red">
-              {price}
-            </p>
-          </div>
+              px-10 py-5
+              rounded-full
 
-          <button className="rounded-full bg-slate-900 px-5 py-3 font-montserrat text-sm font-semibold text-white transition-all duration-300 hover:bg-coral-red">
-            Buy Now
+              bg-coral-red
+
+              text-white
+              font-montserrat
+              font-semibold
+              text-lg
+
+              transition-all duration-500
+
+              hover:scale-105
+              hover:shadow-[0_25px_60px_rgba(255,100,80,0.35)]
+            "
+          >
+            <span className="relative z-10">
+              View All Products
+            </span>
+
+            {/* BUTTON SHINE */}
+            <div
+              className="
+                absolute top-0 left-[-120%]
+
+                h-full w-[120%]
+
+                bg-gradient-to-r
+                from-transparent
+                via-white/30
+                to-transparent
+
+                skew-x-12
+
+                transition-all duration-700
+
+                group-hover:left-[120%]
+              "
+            />
           </button>
-        </div>
+        </motion.div>
       </div>
-    </motion.div>
+    </section>
   );
 };
 
-export default PopularProductCard;
+export default PopularProduct;
